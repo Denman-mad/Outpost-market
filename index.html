@@ -166,4 +166,18 @@ function renderProfile(){$('#profileName').textContent=profile.name;$('#profileR
 function init(){renderProducts();renderPlaces();refreshFeeds();renderMeetups();renderProfile()}
 init();
 </script>
+
+<!-- OUTPOST MARKET - SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const OUTPOST_SUPABASE_URL = 'https://pyxuozytoutjfslmtvat.supabase.com';
+  const OUTPOST_SUPABASE_KEY = 'sb_publishable_her3rm-aNZokm4FRtYOUBA_NUJwSCCy';
+
+  window.outpostSupabase = window.supabase.createClient(
+    OUTPOST_SUPABASE_URL,
+    OUTPOST_SUPABASE_KEY
+  );
+
+  console.log('OUTPOST MARKET Supabase client initialized.');
+</script>
 </body></html>
