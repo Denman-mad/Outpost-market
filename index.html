@@ -123,7 +123,7 @@ let products=store.get('products',seedProducts),saved=store.get('saved',[]),post
 ]),places=store.get('places',seedPlaces),meetups=store.get('meetups',[]),profile=store.get('profile',{name:'Outpost Member',region:'Louisiana / Mississippi',bio:'Tell the community a little about your outdoor interests.'});
 let marketCat='All',placeKind='All';
 function go(page){$$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));$$('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});if(page==='profile')renderProfile()}
-$$('#mainNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+$('#mainNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 $('#profileBtn').onclick=()=>go('profile');$('#headerLocation').onclick=()=>alert('Regional launch focus: Louisiana and Mississippi.');
 function openModal(title,fields,onSave){$('#modalTitle').textContent=title;$('#modalForm').innerHTML=fields+'<div style="display:flex;gap:8px;margin-top:16px"><button class="btn" type="submit">Save preview</button><button class="btn outline" type="button" id="cancelModal">Cancel</button></div><p class="muted smalltext" style="margin-top:10px">Saved locally in this browser for prototype testing only.</p>';$('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;$('#modalForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));onSave(data);closeModal()}}
