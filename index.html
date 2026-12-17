@@ -112,7 +112,14 @@
 <footer class="footer"><div class="footer-inner"><div><div class="brand">OUTPOST <span>MARKET</span></div><div class="tagline">THE OUTDOOR COMMUNITY</div><p class="smalltext">Built for the outdoors. Growing from Louisiana and Mississippi.</p></div><div class="smalltext">Prototype preview · Sample content · Not a live marketplace<br>© OUTPOST MARKET concept</div></div></footer>
 <div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Create</h2><button class="close" id="modalClose" aria-label="Close">×</button></div><form id="modalForm"></form></div></div>
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const SUPABASE_URL = "https://pyxuozytoutjfslmtvat.supabase.com";
+const SUPABASE_KEY = "sb_publishable_her3rm-aNZokm4FRtYOUBA_NUJwSCCy";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,f){try{return JSON.parse(localStorage.getItem('om_'+k))??f}catch{return f}},set(k,v){localStorage.setItem('om_'+k,JSON.stringify(v))}};
 const seedProducts=[
 {id:1,title:'Two-person backpacking tent',category:'Camping',price:95,region:'Louisiana',condition:'Good',emoji:'⛺',description:'Lightweight weekend tent. Sample listing for prototype testing.'},
@@ -165,6 +172,119 @@ $('#editProfileBtn').onclick=()=>openModal('Edit your profile',field('Display na
 function renderProfile(){$('#profileName').textContent=profile.name;$('#profileRegion').textContent=profile.region+' · Member preview';$('#profileBio').textContent=profile.bio;$('#profileAvatar').textContent=(profile.name||'O')[0].toUpperCase();$('#myListings').textContent=products.filter(p=>p.mine).length;$('#mySaved').textContent=saved.length;let list=products.filter(p=>saved.includes(p.id));$('#savedListings').innerHTML=list.length?list.map(p=>`<div class="card" style="margin-bottom:8px"><b>${esc(p.title)}</b><div class="muted smalltext">$${Number(p.price).toFixed(2)} · ${esc(p.region)}</div></div>`).join(''):'<div class="empty">Your saved listings will appear here.</div>'}
 function init(){renderProducts();renderPlaces();refreshFeeds();renderMeetups();renderProfile()}
 init();
+ // OUTPOST MARKET ACCOUNT SYSTEM
+let authMode = 'signup';
+
+const authBtn = document.createElement('button');
+authBtn.id = 'authBtn';
+authBtn.textContent = 'Join Outpost';
+$('#profileBtn').parentElement.insertBefore(authBtn, $('#profileBtn'));
+
+function showAuth() {
+  $('#modalTitle').textContent =
+    authMode === 'signup' ? 'Join OUTPOST MARKET' : 'Welcome Back';
+
+  $('#modalForm').innerHTML = `
+    ${authMode === 'signup' ? `
+      <div class="formrow">
+        <label>Display Name</label>
+        <input class="field" name="display_name" required>
+      </div>
+      <div class="formrow">
+        <label>Username</label>
+        <input class="field" name="username" required>
+      </div>
+    ` : ''}
+    <div class="formrow">
+      <label>Email</label>
+      <input class="field" name="email" type="email" required>
+    </div>
+    <div class="formrow">
+      <label>Password</label>
+      <input class="field" name="password" type="password" required minlength="6">
+    </div>
+    <button class="btn" type="submit">
+      ${authMode === 'signup' ? 'Create Account' : 'Sign In'}
+    </button>
+    <button class="btn outline" type="button" id="switchAuth">
+      ${authMode === 'signup' ? 'Already a member? Sign in' : 'Need an account? Join'}
+    </button>
+    <p id="authMessage" class="muted smalltext"></p>
+  `;
+
+  $('#modalBackdrop').classList.add('open');
+
+  $('#switchAuth').onclick = () => {
+    authMode = authMode === 'signup' ? 'login' : 'signup';
+    showAuth();
+  };
+
+  $('#modalForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const message = $('#authMessage');
+    message.textContent = 'Please wait...';
+
+    let result;
+
+    if (authMode === 'signup') {
+      result = await supabase.auth.signUp({
+        email: data.email,
+        password: data.password,
+        options: {
+          data: {
+            username: data.username,
+            display_name: data.display_name
+          }
+        }
+      });
+    } else {
+      result = await supabase.auth.signInWithPassword({
+        email: data.email,
+        password: data.password
+      });
+    }
+
+    if (result.error) {
+      message.textContent = result.error.message;
+      return;
+    }
+
+    if (authMode === 'signup' && !result.data.session) {
+      message.textContent = 'Account created! Check your email to confirm your account.';
+      return;
+    }
+
+    closeModal();
+    updateAuthButton(result.data.user);
+    alert('You are signed in to OUTPOST MARKET!');
+  };
+}
+
+function updateAuthButton(user) {
+  authBtn.textContent = user ? 'Sign Out' : 'Join Outpost';
+}
+
+authBtn.onclick = async () => {
+  const { data } = await supabase.auth.getUser();
+
+  if (data.user) {
+    await supabase.auth.signOut();
+    updateAuthButton(null);
+    alert('You have signed out.');
+  } else {
+    authMode = 'signup';
+    showAuth();
+  }
+};
+
+supabase.auth.getSession().then(({ data }) => {
+  updateAuthButton(data.session?.user || null);
+});
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  updateAuthButton(session?.user || null);
+});
 </script>
 
 <!-- OUTPOST MARKET - SUPABASE CONNECTION -->
@@ -179,5 +299,6 @@ init();
   );
 
   console.log('OUTPOST MARKET Supabase client initialized.');
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </script>
 </body></html>
