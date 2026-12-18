@@ -266,25 +266,42 @@ function updateAuthButton(user) {
 }
 
 authBtn.onclick = async () => {
-  const { data } = await supabase.auth.getUser();
+  if (!supabase) {
+    alert('Account services are not loading. Please try again later.');
+    return;
+  }
 
-  if (data.user) {
-    await supabase.auth.signOut();
-    updateAuthButton(null);
-    alert('You have signed out.');
-  } else {
-    authMode = 'signup';
+  try {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) throw error;
+
+    if (data.user) {
+      await supabase.auth.signOut();
+      updateAuthButton(null);
+      alert('You have signed out.');
+    } else {
+      authMode = 'signup';
+      showAuth();
+    }
+  } catch (error) {
+    alert('Account error: ' + error.message);
+  }
+};
+
 if (supabase) {
-  
- if (supabase) {
   supabase.auth.getSession().then(({ data }) => {
     updateAuthButton(data.session?.user || null);
-  }).catch(error => console.error('Outpost session check failed:', error));
+  }).catch(error => {
+    console.error('Session check failed:', error);
+  });
 
   supabase.auth.onAuthStateChange((_event, session) => {
     updateAuthButton(session?.user || null);
   });
 }
+
+
 </script>
 
 
