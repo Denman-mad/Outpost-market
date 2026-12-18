@@ -125,13 +125,19 @@
     }
     box.textContent = 'OUTPOST JAVASCRIPT ERROR: ' + message;
   }
-  window.addEventListener('DOMContentLoaded', function () {
+  function showOutpostDiagnostic() {
+    if (document.getElementById('outpost-diagnostic-loaded')) return;
     const marker = document.createElement('div');
     marker.id = 'outpost-diagnostic-loaded';
     marker.textContent = 'OUTPOST DIAGNOSTIC ACTIVE';
-    marker.style.cssText = 'position:fixed;z-index:999998;bottom:8px;left:8px;padding:7px 10px;background:#263b2d;color:#fff;border:1px solid #c9a66b;border-radius:6px;font:12px system-ui';
-    document.body.appendChild(marker);
-  });
+    marker.style.cssText = 'position:fixed;z-index:2147483647;top:12px;left:8px;right:8px;padding:12px;background:#14532d;color:#fff;border:2px solid #86efac;border-radius:8px;font: bold 14px system-ui;text-align:center;pointer-events:none';
+    (document.body || document.documentElement).appendChild(marker);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showOutpostDiagnostic, { once: true });
+  } else {
+    showOutpostDiagnostic();
+  }
   window.addEventListener('error', function (event) {
     showOutpostError((event.message || 'Unknown error') + (event.filename ? ' (' + event.filename.split('/').pop() + ':' + event.lineno + ')' : ''));
   });
