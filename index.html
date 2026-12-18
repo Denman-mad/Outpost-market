@@ -197,6 +197,8 @@ let products=store.get('products',seedProducts),saved=store.get('saved',[]),post
 {id:101,author:'Bayou Angler',region:'Louisiana',topic:'Fishing',body:'What are some of your favorite ways to spend a quiet morning on the water?',likes:3,when:'Sample community post'},
 {id:102,author:'Piney Woods Camper',region:'Mississippi',topic:'Camping',body:'Putting together a weekend camping kit. What is one piece of gear you never leave home without?',likes:5,when:'Sample community post'}
 ]),places=store.get('places',seedPlaces),meetups=store.get('meetups',[]),profile=store.get('profile',{name:'Outpost Member',region:'Louisiana / Mississippi',bio:'Tell the community a little about your outdoor interests.'});
+// Restore the sample marketplace listings if this browser previously saved an empty list.
+if(!Array.isArray(products)||products.length===0){products=seedProducts;store.set('products',products);}
 let marketCat='All',placeKind='All';
 function go(page){var target=document.getElementById('page-'+page);document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});if(target)target.classList.add('active');document.querySelectorAll('#mainNav button').forEach(function(b){b.classList.toggle('active',b.dataset.page===page);});if(page==='profile'&&typeof renderProfile==='function')renderProfile();setTimeout(function(){var active=document.querySelector('.page.active');var monitor=document.getElementById('outpost-live-error');if(monitor)monitor.textContent='NAVIGATION RESULT: requested '+page+' | active '+(active?active.id:'none')+' | target '+(target?'found':'MISSING');},0);try{window.scrollTo(0,0);}catch(e){}}
 $('#mainNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
