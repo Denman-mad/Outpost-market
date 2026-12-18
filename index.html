@@ -40,12 +40,20 @@
 (function(){
   function show(text,bg){
     var box=document.getElementById('outpost-live-error');
-    if(!box){box=document.createElement('div');box.id='outpost-live-error';box.style.cssText='position:fixed;z-index:2147483647;top:178px;left:8px;right:8px;padding:12px;background:#7f1d1d;color:#fff;border:2px solid #fecaca;border-radius:8px;font:14px/1.4 system-ui;white-space:pre-wrap;overflow-wrap:anywhere';document.body.appendChild(box);}
+    if(!box){box=document.createElement('div');box.id='outpost-live-error';box.style.cssText='position:fixed;z-index:2147483647;top:178px;left:8px;right:8px;padding:12px;background:#7f1d1d;color:#fff;border:2px solid #fecaca;border-radius:8px;font:14px/1.4 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none';document.body.appendChild(box);}
     box.style.background=bg||'#7f1d1d';box.textContent=text;
   }
   window.addEventListener('error',function(e){show('MAIN SCRIPT ERROR: '+(e.message||'Unknown error')+(e.lineno?' (line '+e.lineno+')':''));});
   window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('MAIN SCRIPT PROMISE ERROR: '+(r&&r.message?r.message:String(r)));});
-  document.addEventListener('DOMContentLoaded',function(){show('OUTPOST ERROR MONITOR READY — waiting for application errors','#1e40af');});
+  document.addEventListener('DOMContentLoaded',function(){
+    show('MONITOR READY — tap Marketplace once.','#1e40af');
+    document.addEventListener('click',function(e){
+      var b=e.target.closest('[data-page], [data-go], #profileBtn, #authBtn');
+      if(!b)return;
+      var active=document.querySelector('.page.active');
+      show('CLICK DETECTED: '+(b.textContent||b.id||b.dataset.page||'button').trim()+' | CURRENT PAGE: '+(active?active.id:'none'),'#166534');
+    },true);
+  });
 })();
 </script>
 
