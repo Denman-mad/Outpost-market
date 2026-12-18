@@ -363,4 +363,27 @@ if (supabase) {
 </script>
 
 
+<script>
+/* Independent navigation fallback — works even if the main app script fails. */
+(function(){
+  function navigate(page){
+    var target=document.getElementById('page-'+page);
+    if(!target)return;
+    document.querySelectorAll('.page').forEach(function(section){section.classList.remove('active');});
+    target.classList.add('active');
+    document.querySelectorAll('#mainNav [data-page]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-page')===page);
+    });
+    try{window.scrollTo(0,0);}catch(e){}
+    var monitor=document.getElementById('outpost-live-error');
+    if(monitor)monitor.textContent='NAVIGATION FALLBACK: '+page+' | ACTIVE PAGE: '+target.id;
+  }
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('[data-page], [data-go]');
+    if(!button)return;
+    var page=button.getAttribute('data-page')||button.getAttribute('data-go');
+    if(page)navigate(page);
+  },true);
+})();
+</script>
 </body></html>
