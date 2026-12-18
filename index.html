@@ -51,7 +51,7 @@
       var b=e.target.closest('[data-page], [data-go], #profileBtn, #authBtn');
       if(!b)return;
       var active=document.querySelector('.page.active');
-      show('CLICK DETECTED: '+(b.textContent||b.id||b.dataset.page||'button').trim()+' | CURRENT PAGE: '+(active?active.id:'none'),'#166534');
+      show('CLICK DETECTED: '+(b.textContent||b.id||b.dataset.page||'button').trim()+' | BEFORE: '+(active?active.id:'none'),'#166534');setTimeout(function(){var after=document.querySelector('.page.active');show('AFTER CLICK: '+(after?after.id:'NO ACTIVE PAGE')+' | BUTTON TARGET: '+(b.dataset.page||b.dataset.go||b.id||'unknown'),'#1e40af');},250);
     },true);
   });
 })();
