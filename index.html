@@ -116,10 +116,9 @@
 const SUPABASE_URL = "https://pyxuozytoutjfslmtvat.supabase.co";
 const SUPABASE_KEY = "sb_publishable_her3rm-aNZokm4FRtYOUBA_NUJwSCCy";
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabase = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const store={get(k,f){try{return JSON.parse(localStorage.getItem('om_'+k))??f}catch{return f}},set(k,v){localStorage.setItem('om_'+k,JSON.stringify(v))}};
 const seedProducts=[
@@ -275,17 +274,17 @@ authBtn.onclick = async () => {
     alert('You have signed out.');
   } else {
     authMode = 'signup';
-    showAuth();
-  }
-};
+if (supabase) {
+  
+ if (supabase) {
+  supabase.auth.getSession().then(({ data }) => {
+    updateAuthButton(data.session?.user || null);
+  }).catch(error => console.error('Outpost session check failed:', error));
 
-supabase.auth.getSession().then(({ data }) => {
-  updateAuthButton(data.session?.user || null);
-});
-
-supabase.auth.onAuthStateChange((_event, session) => {
-  updateAuthButton(session?.user || null);
-});
+  supabase.auth.onAuthStateChange((_event, session) => {
+    updateAuthButton(session?.user || null);
+  });
+}
 </script>
 
 
