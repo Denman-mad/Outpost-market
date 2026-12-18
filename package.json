@@ -1,5 +1,6 @@
 {
   "private": true,
+  "description": "Outpost Market isolated test deployment",
   "devDependencies": {
     "wrangler": "^4.135.0"
   }
