@@ -366,6 +366,53 @@ if (supabase) {
 
 
 <script>
+/* Marketplace recovery fallback: activates only if the main app left the listing grid empty. */
+(function(){
+  function start(){
+    var grid=document.getElementById('productGrid');
+    var filters=document.getElementById('marketFilters');
+    if(!grid||!filters||grid.children.length) return;
+    var items=[
+      {title:'Two-person backpacking tent',category:'Camping',price:95,region:'Louisiana',condition:'Good',emoji:'⛺',description:'Lightweight weekend tent. Sample listing for prototype testing.'},
+      {title:'Spinning rod and reel combo',category:'Fishing',price:55,region:'Mississippi',condition:'Good',emoji:'🎣',description:'All-around freshwater setup. Sample listing for prototype testing.'},
+      {title:'Trail recovery kit',category:'Off-road',price:80,region:'Louisiana',condition:'Like new',emoji:'🧰',description:'Basic recovery accessories. Sample listing for prototype testing.'},
+      {title:'Outdoor camp stove',category:'Camping',price:35,region:'Mississippi',condition:'Used',emoji:'🔥',description:'Compact camp cooking stove. Sample listing for prototype testing.'},
+      {title:'Waterproof hiking pack',category:'Outdoor gear',price:60,region:'Louisiana',condition:'Good',emoji:'🎒',description:'Day pack for trails and weekend trips.'},
+      {title:'Field binoculars',category:'Hunting',price:70,region:'Mississippi',condition:'Good',emoji:'🔭',description:'General outdoor optics. Sample listing for prototype testing.'}
+    ];
+    var category='All';
+    var search=document.getElementById('marketSearch');
+    var region=document.getElementById('marketRegion');
+    var count=document.getElementById('marketCount');
+    var preview=document.getElementById('firearmsPreview');
+    var esc=function(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    function render(){
+      var q=(search?search.value:'').toLowerCase();
+      var r=region?region.value:'all';
+      var restricted=category==='Firearms & Accessories';
+      if(preview)preview.hidden=!restricted;
+      grid.hidden=restricted;
+      var head=count?count.parentElement:null;
+      if(head)head.hidden=restricted;
+      if(restricted)return;
+      var shown=items.filter(function(p){return(category==='All'||p.category===category)&&(r==='all'||p.region===r)&&(p.title+' '+p.category+' '+p.description).toLowerCase().indexOf(q)>=0});
+      if(count)count.textContent=shown.length+' listing'+(shown.length===1?'':'s');
+      grid.innerHTML=shown.map(function(p){return '<article class="card product"><div class="product-art"><span>'+esc(p.emoji)+' '+esc(p.category)+'</span></div><div class="product-body"><span class="pill">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><div class="price">$'+p.price.toFixed(2)+'</div><div class="muted smalltext">'+esc(p.condition)+' · '+esc(p.region)+'</div><p class="muted smalltext">'+esc(p.description)+'</p></div></article>'}).join('')||'<div class="empty" style="grid-column:1/-1">No listings match that search. Try another term or category.</div>';
+    }
+    filters.addEventListener('click',function(e){
+      var b=e.target.closest('[data-cat]');
+      if(!b)return;
+      category=b.dataset.cat;
+      filters.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});
+      render();
+    });
+    if(search)search.addEventListener('input',render);
+    if(region)region.addEventListener('change',render);
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
 /* Independent navigation fallback — works even if the main app script fails. */
 (function(){
   function navigate(page){
