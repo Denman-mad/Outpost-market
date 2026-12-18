@@ -125,6 +125,13 @@
     }
     box.textContent = 'OUTPOST JAVASCRIPT ERROR: ' + message;
   }
+  window.addEventListener('DOMContentLoaded', function () {
+    const marker = document.createElement('div');
+    marker.id = 'outpost-diagnostic-loaded';
+    marker.textContent = 'OUTPOST DIAGNOSTIC ACTIVE';
+    marker.style.cssText = 'position:fixed;z-index:999998;bottom:8px;left:8px;padding:7px 10px;background:#263b2d;color:#fff;border:1px solid #c9a66b;border-radius:6px;font:12px system-ui';
+    document.body.appendChild(marker);
+  });
   window.addEventListener('error', function (event) {
     showOutpostError((event.message || 'Unknown error') + (event.filename ? ' (' + event.filename.split('/').pop() + ':' + event.lineno + ')' : ''));
   });
