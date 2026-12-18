@@ -3,7 +3,7 @@
   "name": "outpost-market-test",
   "compatibility_date": "2026-12-17",
   "assets": {
-    "directory": "."
+    "directory": "./public"
   },
   "preview_urls": true
 }
