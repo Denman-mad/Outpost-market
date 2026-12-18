@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#263b2d">
+<meta name="description" content="OUTPOST MARKET is an outdoor community and marketplace concept for gear, public land discovery, camping, and meetups.">
+<title>OUTPOST MARKET | Outdoor Community</title>
+<style>
+:root{--forest:#263b2d;--forest2:#405b43;--moss:#718453;--tan:#c9a66b;--cream:#f3efdf;--ink:#20271f;--muted:#777b6d;--line:#dedccf;--paper:#fbfaf5;--white:#fff;--danger:#a94b3e;--shadow:0 8px 26px #20271f12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.topbar{background:var(--forest);color:var(--cream);padding:13px max(18px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:950;letter-spacing:2px;font-size:21px}.brand span{color:var(--tan)}.tagline{font-size:10px;letter-spacing:2px;color:#d8d2bd}.top-actions{display:flex;gap:8px;align-items:center}.top-actions button{border:1px solid #ffffff42;background:transparent;color:var(--cream);border-radius:8px;padding:8px 11px}.shell{max-width:1180px;margin:auto;padding:0 18px}.navwrap{background:#1d2d22;position:sticky;top:0;z-index:20}.nav{max-width:1180px;margin:auto;display:flex;gap:4px;padding:8px 18px;overflow:auto}.nav button{border:0;background:transparent;color:#d6d9cc;padding:10px 14px;border-radius:8px;white-space:nowrap;font-size:13px}.nav button.active,.nav button:hover{background:#526847;color:white}.hero{margin:22px 0 18px;border-radius:18px;overflow:hidden;background-image:linear-gradient(90deg,rgba(20,39,27,.91),rgba(28,49,34,.52)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center 52%;color:white;padding:35px 32px;position:relative;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;right:-35px;bottom:-120px;width:330px;height:330px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff07}.section-banner{min-height:176px;margin:22px 0 18px;border-radius:16px;overflow:hidden;display:flex;align-items:end;padding:22px 25px;color:#fff;background-size:cover;background-position:center;position:relative;box-shadow:var(--shadow)}.section-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,35,23,.88),rgba(17,35,23,.22))}.section-banner>*{position:relative}.section-banner .banner-kicker{font-size:10px;letter-spacing:2px;color:#e3c990;font-weight:800}.section-banner h1{font: bold clamp(27px,4vw,39px) Georgia,serif;margin:4px 0}.section-banner p{margin:0;color:#f0eee5;max-width:620px;font-size:13px}#page-market .section-banner{background-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1600&q=85')}#page-explorer .section-banner{background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=85')}#page-community .section-banner{background-image:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=85')}#page-meetups .section-banner{background-image:url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1600&q=85')}#page-messages .section-banner{background-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1600&q=85')}#page-profile .section-banner{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85')}@media(max-width:600px){.section-banner{min-height:145px;padding:18px}.section-banner p{max-width:100%;font-size:12px}}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#dfc48f;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:9px 0 12px;max-width:600px}.hero p{color:#e1e3d7;max-width:570px;margin:0 0 20px}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--forest2);color:white;font-weight:700}.btn.gold{background:var(--tan);color:#263327}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.small{padding:7px 10px;font-size:12px}.btn.danger{background:#f5e5e1;color:var(--danger)}.page{display:none;padding-bottom:45px}.page.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 13px}.section-head h2{font: bold 25px Georgia,serif;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:3px 0 0}.muted{color:var(--muted)}.smalltext{font-size:12px}.grid{display:grid;gap:14px}.quickgrid{grid-template-columns:repeat(4,1fr)}.quick{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;text-align:left;box-shadow:0 3px 12px #2221;transition:.15s}.quick:hover,.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.quick .emoji{font-size:25px}.quick b{display:block;margin:7px 0 2px}.quick small{color:var(--muted)}.two{grid-template-columns:1.4fr 1fr}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 3px 12px #22208;transition:.15s}.feed-card{margin-bottom:12px}.feed-top{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e8e5d6;color:var(--forest);font-weight:800}.feed-card h3{margin:0;font-size:15px}.feed-card p{margin:12px 0}.feed-actions{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:10px}.feed-actions button{border:0;background:none;color:var(--muted);font-size:12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}.toolbar .field{flex:1;min-width:190px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);background:white;border-radius:30px;padding:7px 12px;font-size:12px;color:#555d50}.chip.active{background:var(--forest2);border-color:var(--forest2);color:white}.product-grid{grid-template-columns:repeat(3,1fr)}.product{padding:0;overflow:hidden}.product-art{height:145px;display:grid;place-items:center;font-size:49px;background:linear-gradient(145deg,#e4e5d5,#b9c0a0)}.product-body{padding:13px}.product h3{margin:0 0 4px;font-size:15px}.price{font-weight:800;color:var(--forest2)}.pill{display:inline-block;font-size:10px;letter-spacing:.4px;background:#eeeee5;color:#5b624e;border-radius:5px;padding:4px 7px;margin-right:4px}.favorite{float:right;border:0;background:none;font-size:20px;color:#8a8a7c}.explorer-grid{grid-template-columns:1fr 1fr}.place{display:flex;gap:13px;align-items:start}.place-icon{width:62px;height:62px;border-radius:10px;background:#e3e6d8;display:grid;place-items:center;font-size:28px;flex-shrink:0}.place h3{margin:0;font-size:16px}.map-placeholder{min-height:260px;border-radius:14px;background:linear-gradient(35deg,#3c513b,#71835e 45%,#a19b70 46%,#667a56 70%,#354b38);position:relative;overflow:hidden;color:white;padding:17px}.map-placeholder:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(30deg,transparent 0 28px,#ffffff14 29px 30px),repeating-linear-gradient(120deg,transparent 0 43px,#ffffff12 44px 45px)}.map-placeholder>*{position:relative}.map-label{display:inline-block;background:#1d2d22c9;padding:6px 9px;border-radius:6px;font-size:11px}.map-note{position:absolute;bottom:14px;left:14px;font-size:11px;color:#f2f0df}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f0efe6;border-radius:10px;padding:12px}.stat b{display:block;font: bold 23px Georgia,serif;color:var(--forest)}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.footer{background:#1d2d22;color:#d6d9cc;padding:28px 18px;margin-top:28px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.modal-backdrop{display:none;position:fixed;inset:0;background:#1119;z-index:60;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:var(--paper);border-radius:15px;width:min(520px,100%);max-height:90vh;overflow:auto;padding:21px;box-shadow:0 20px 70px #0005}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{font: bold 24px Georgia,serif;margin:0}.close{border:0;background:transparent;font-size:24px}.formrow{margin:11px 0}.formrow label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.formrow textarea{min-height:90px;resize:vertical}.notice{border-left:3px solid var(--tan);background:#f2efe4;padding:12px;border-radius:0 8px 8px 0;font-size:12px;color:#5d604f}.hidden{display:none!important}.message-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+/* Immersive outdoor photography across marketplace and Explorer cards */
+.product-art{height:190px;display:flex;align-items:end;justify-content:flex-start;padding:13px 15px;background-size:cover;background-position:center;position:relative;color:white;font-size:14px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.product-art:before,.place-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,28,18,.78),rgba(14,28,18,.04) 75%)}
+.product-art span,.place-photo span{position:relative;text-shadow:0 1px 5px #0008}
+.product-body{position:relative}.favorite{position:absolute;right:12px;top:10px;float:none;background:#fffE;border-radius:50%;width:34px;height:34px;box-shadow:0 2px 8px #0002}
+.place-card{padding:0;overflow:hidden}.place-photo{height:175px;background-size:cover;background-position:center;position:relative;display:flex;align-items:end;padding:14px 16px;color:white;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.place-content{padding:15px}.place-content h3{margin:5px 0;font-size:17px}.place-content p{margin:8px 0 12px}.place-content .pill{margin-bottom:4px}
+@media(max-width:600px){.product-art{height:145px}.place-photo{height:145px}}
+@media(max-width:760px){.quickgrid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,1fr)}.explorer-grid{grid-template-columns:1fr}.hero{padding:26px 21px}.top-actions .optional{display:none}}@media(max-width:430px){.product-grid{grid-template-columns:1fr 1fr}.product-art{height:105px}.brand{font-size:17px}.topbar{padding:12px}.shell{padding:0 12px}.nav{padding:7px 10px}.nav button{padding:9px 11px}.hero h1{font-size:34px}}
+
+/* V1.3: cinematic home, editorial photo tiles, and clearer trust cues */
+.home-hero{min-height:390px;display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(13,29,19,.94) 0%,rgba(16,34,22,.72) 48%,rgba(16,34,22,.12) 100%),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2000&q=90');background-position:center;background-size:cover;padding:48px 42px}
+.home-hero .hero-copy{max-width:650px;position:relative;z-index:1}.hero-kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff55;background:#14281d88;padding:7px 11px;border-radius:30px;font-size:10px;letter-spacing:2px;font-weight:800;color:#ead5a7}.home-hero h1{font-size:clamp(39px,6vw,66px);max-width:650px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.hero-proof{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:#e1e5d9;font-size:11px}.hero-proof span:before{content:'✓';color:#e3c990;font-weight:900;margin-right:6px}
+.adventure-grid{grid-template-columns:repeat(4,1fr)}.adventure-tile{min-height:190px;border-radius:14px;overflow:hidden;position:relative;background-size:cover;background-position:center;display:flex;align-items:end;text-align:left;padding:16px;color:white;border:0;box-shadow:var(--shadow);transition:transform .18s}.adventure-tile:hover{transform:translateY(-3px)}.adventure-tile:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,24,15,.9),rgba(10,24,15,.03) 80%)}.adventure-tile>*{position:relative}.adventure-tile b{display:block;font: bold 21px Georgia,serif}.adventure-tile small{color:#e7e6db}.adventure-tile .tile-arrow{position:absolute;right:14px;top:13px;background:#17291dbb;border:1px solid #ffffff50;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.adventure-tile.hunt{background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85')}.adventure-tile.fish{background-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=85')}.adventure-tile.camp{background-image:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=800&q=85')}.adventure-tile.trail{background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=85')}
+.home-feature-band{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:24px 0}.feature-photo{min-height:260px;border-radius:15px;background-image:linear-gradient(0deg,rgba(12,29,19,.78),rgba(12,29,19,.08)),url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1200&q=85');background-size:cover;background-position:center;display:flex;align-items:end;padding:22px;color:white}.feature-photo h3{font: bold 27px Georgia,serif;margin:5px 0}.feature-list{display:grid;gap:10px}.feature-row{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}.feature-icon{width:43px;height:43px;border-radius:10px;background:#e9eadf;display:grid;place-items:center;font-size:22px;flex-shrink:0}.feature-row b{display:block}.feature-row small{color:var(--muted)}.trust-strip{background:#e9eadf;border:1px solid #d9ddcf;border-radius:13px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;margin:20px 0}.trust-strip .trust-icon{font-size:24px}.trust-strip b{display:block;color:var(--forest)}.trust-strip p{margin:3px 0 0;color:#5e6658;font-size:12px}
+@media(max-width:760px){.home-hero{min-height:360px;padding:30px 22px;background-position:58% center}.adventure-grid{grid-template-columns:repeat(2,1fr)}.home-feature-band{grid-template-columns:1fr}.adventure-tile{min-height:155px}}
+@media(max-width:430px){.home-hero{min-height:380px;padding:25px 18px}.hero-proof{gap:8px;display:grid}.adventure-tile{min-height:140px;padding:12px}.adventure-tile b{font-size:18px}}
+
+.firearms-preview{margin:18px 0 24px}.firearms-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:14px;background:linear-gradient(120deg,#24382a,#526747);color:#fff}.firearms-heading h2{font: bold 27px Georgia,serif;margin:3px 0}.firearms-heading p{margin:0;color:#e0e5d8;font-size:13px}.public-tag{border:1px solid #ffffff70;border-radius:99px;padding:6px 10px;font-size:10px;letter-spacing:1px;font-weight:800}.firearms-card{display:grid;grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:20px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px;box-shadow:var(--shadow)}.firearms-art{min-height:210px;border-radius:10px;background:linear-gradient(145deg,#293a2b,#66734f);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f5f0df;padding:18px}.firearms-art span,.firearms-art small{font-size:10px;letter-spacing:2px}.firearms-art strong{font: bold 27px Georgia,serif;line-height:1.08;margin:14px 0}.firearms-copy h3{margin:8px 0}.firearms-meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px;margin:12px 0 16px}.safety-note{margin-top:12px}.firearms-preview[hidden]{display:none!important}@media(max-width:650px){.firearms-card{grid-template-columns:1fr}.firearms-art{min-height:155px}.firearms-heading{align-items:flex-start;flex-direction:column}}
+
+</style>
+</head>
+<body>
+<div id="outpost-deploy-check" style="position:fixed;z-index:2147483647;top:12px;left:8px;right:8px;padding:12px;background:#14532d;color:#fff;border:2px solid #86efac;border-radius:8px;font:bold 14px system-ui;text-align:center">OUTPOST NEW DEPLOYMENT CHECK</div>
+<script>document.addEventListener("DOMContentLoaded",function(){var t=document.createElement("div");t.textContent="OUTPOST SCRIPT TEST PASSED";t.style.cssText="position:fixed;z-index:2147483647;top:120px;left:8px;right:8px;padding:12px;background:#1d4ed8;color:white;border:2px solid #bfdbfe;border-radius:8px;font:bold 14px system-ui;text-align:center";document.body.appendChild(t);});</script>
+<script>
+(function(){
+  function show(text,bg){
+    var box=document.getElementById('outpost-live-error');
+    if(!box){box=document.createElement('div');box.id='outpost-live-error';box.style.cssText='position:fixed;z-index:2147483647;top:178px;left:8px;right:8px;padding:12px;background:#7f1d1d;color:#fff;border:2px solid #fecaca;border-radius:8px;font:14px/1.4 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none';document.body.appendChild(box);}
+    box.style.background=bg||'#7f1d1d';box.textContent=text;
+  }
+  window.addEventListener('error',function(e){show('MAIN SCRIPT ERROR: '+(e.message||'Unknown error')+(e.lineno?' (line '+e.lineno+')':''));});
+  window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('MAIN SCRIPT PROMISE ERROR: '+(r&&r.message?r.message:String(r)));});
+  document.addEventListener('DOMContentLoaded',function(){
+    show('MONITOR READY — tap Marketplace once.','#1e40af');
+    document.addEventListener('click',function(e){
+      var b=e.target.closest('[data-page], [data-go], #profileBtn, #authBtn');
+      if(!b)return;
+      var active=document.querySelector('.page.active');
+      show('CLICK DETECTED: '+(b.textContent||b.id||b.dataset.page||'button').trim()+' | BEFORE: '+(active?active.id:'none'),'#166534');setTimeout(function(){var after=document.querySelector('.page.active');show('AFTER CLICK: '+(after?after.id:'NO ACTIVE PAGE')+' | BUTTON TARGET: '+(b.dataset.page||b.dataset.go||b.id||'unknown'),'#1e40af');},250);
+    },true);
+  });
+})();
+</script>
+
+
+
+<header class="topbar">
+ <div><div class="brand">OUTPOST <span>MARKET</span></div><div class="tagline">THE OUTDOOR COMMUNITY</div></div>
+ <div class="top-actions"><button class="optional" id="headerLocation">📍 Louisiana & Mississippi</button><button id="profileBtn">My Outpost</button></div>
+</header>
+<div class="navwrap"><nav class="nav" id="mainNav">
+ <button class="active" data-page="home">Home</button><button data-page="market">Marketplace</button><button data-page="explorer">Explorer</button><button data-page="community">Community</button><button data-page="meetups">Meetups</button><button data-page="messages">Messages</button><button data-page="profile">Profile</button>
+</nav></div>
+<main class="shell">
+<section class="page active" id="page-home">
+ <div class="hero home-hero"><div class="hero-copy"><div class="hero-kicker">🌲 LOUISIANA · MISSISSIPPI · MADE FOR THE OUTDOORS</div><h1>Adventure starts at the Outpost.</h1><p>Find outdoor gear, discover places to explore, meet people who share your interests, and make plans beyond the pavement.</p><div class="hero-buttons"><button class="btn gold" data-go="explorer">Explore the outdoors →</button><button class="btn" data-go="market">Browse the marketplace</button></div><div class="hero-proof"><span>Buy · Sell · Trade</span><span>Discover public land</span><span>Connect locally</span></div></div></div>
+ <div class="section-head"><div><h2>Pick your next adventure</h2><p>Jump into the part of the outdoors you love.</p></div></div>
+ <div class="grid adventure-grid">
+  <button class="adventure-tile hunt" data-go="explorer"><span class="tile-arrow">↗</span><span><b>Hunting & public land</b><small>Find places and access information</small></span></button>
+  <button class="adventure-tile fish" data-go="community"><span class="tile-arrow">↗</span><span><b>Fishing</b><small>Share tips and talk local waters</small></span></button>
+  <button class="adventure-tile camp" data-go="explorer"><span class="tile-arrow">↗</span><span><b>Camping</b><small>Find campgrounds and primitive stays</small></span></button>
+  <button class="adventure-tile trail" data-go="market"><span class="tile-arrow">↗</span><span><b>Off-road & gear</b><small>Get equipped for the trail</small></span></button>
+ </div>
+ <div class="home-feature-band"><div class="feature-photo"><div><div class="eyebrow">THE OUTPOST EXPLORER</div><h3>Find somewhere worth getting lost in.</h3><p class="smalltext">Explore public hunting areas, camping options, and authorized access opportunities.</p><button class="btn gold" data-go="explorer">Open Explorer →</button></div></div><div class="feature-list"><div class="feature-row"><div class="feature-icon">🏹</div><div><b>Public hunting land</b><small>Agency links, rules, seasons, and access details.</small></div></div><div class="feature-row"><div class="feature-icon">⛺</div><div><b>Free & primitive camping</b><small>Know the rules before you set up camp.</small></div></div><div class="feature-row"><div class="feature-icon">🏕️</div><div><b>Campgrounds</b><small>Compare amenities, fees, and stay options.</small></div></div><div class="feature-row"><div class="feature-icon">🤝</div><div><b>Private access</b><small>Landowner opportunities with permission first.</small></div></div></div></div>
+ <div class="trust-strip"><div class="trust-icon">🧭</div><div><b>Good adventures start with good information.</b><p>Explorer entries in this prototype are examples, not verified destinations. Before visiting, confirm current rules, boundaries, permits, closures, and landowner permission with the responsible source.</p></div></div>
+ <div class="section-head"><div><h2>Welcome to the Outpost</h2><p>Everything outdoors, connected in one place.</p></div></div>
+ <div class="grid quickgrid">
+  <button class="quick" data-go="market"><span class="emoji">🛒</span><b>Marketplace</b><small>Buy, sell and trade gear</small></button>
+  <button class="quick" data-go="explorer"><span class="emoji">🌲</span><b>Outpost Explorer</b><small>Hunting land and camping</small></button>
+  <button class="quick" data-go="community"><span class="emoji">🦌</span><b>Community</b><small>Connect with outdoor people</small></button>
+  <button class="quick" data-go="meetups"><span class="emoji">📍</span><b>Meetups</b><small>Plan a place to get together</small></button>
+ </div>
+ <div class="grid two">
+  <div><div class="section-head"><div><h2>From the community</h2><p>Recent conversations from around the Outpost.</p></div><button class="btn outline small" data-go="community">View all</button></div><div id="homeFeed"></div></div>
+  <div><div class="section-head"><div><h2>Find your outdoor community</h2><p>From the water to the woods and everywhere between.</p></div></div><div class="card"><div class="chips"><span class="pill">HUNTING</span><span class="pill">FISHING</span><span class="pill">CAMPING</span><span class="pill">OFF-ROAD</span><span class="pill">SURVIVAL</span></div><p class="muted smalltext">Whether you're looking for a new fishing spot, a piece of camping gear, or people to ride trails with, there's a place for you here.</p><button class="btn" data-go="community">Join the conversation</button></div><div class="card" style="margin-top:12px"><b>Regional launch</b><p class="muted smalltext">Starting in Louisiana and Mississippi, with a roadmap to expand nationwide.</p><div class="stats"><div class="stat"><b>LA</b><small>Louisiana</small></div><div class="stat"><b>MS</b><small>Mississippi</small></div><div class="stat"><b>USA</b><small>Future</small></div></div></div></div>
+ </div>
+</section>
+<section class="page" id="page-market"><div class="section-banner"><div><div class="banner-kicker">BUY · SELL · TRADE</div><h1>The Marketplace</h1><p>Find the gear you need for your next trip outside.</p></div></div>
+ <div class="section-head"><div><h2>Marketplace</h2><p>Outdoor gear, equipment, and supplies from your community.</p></div><button class="btn" id="newListingBtn">＋ Create listing</button></div>
+ <div class="toolbar"><input class="field" id="marketSearch" placeholder="Search gear, brand, or keyword…"><select class="field" id="marketRegion" style="max-width:190px"><option value="all">All regions</option><option>Louisiana</option><option>Mississippi</option></select></div>
+ <div class="chips" id="marketFilters"><button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Hunting">Hunting</button><button class="chip" data-cat="Fishing">Fishing</button><button class="chip" data-cat="Camping">Camping</button><button class="chip" data-cat="Off-road">Off-road</button><button class="chip" data-cat="Outdoor gear">Outdoor gear</button><button class="chip" data-cat="Survival">Survival</button><button class="chip" data-cat="Firearms & Accessories">Firearms & Accessories</button></div>
+ <div class="notice">Marketplace preview: ordinary outdoor listings are examples or locally saved test entries. Firearm-related listings are shown as a separate public-facing design preview; registration, identity/age verification, eligibility screening, contact, and transaction services are not connected.</div>
+ <section id="firearmsPreview" class="firearms-preview" hidden>
+  <div class="firearms-heading"><div><div class="banner-kicker">RESTRICTED MARKETPLACE CATEGORY</div><h2>Firearms & Accessories</h2><p>Public listing visibility · Member account required to inquire</p></div><span class="public-tag">PUBLIC VIEW</span></div>
+  <div class="firearms-card">
+   <div class="firearms-art"><span>OUTPOST MARKET</span><strong>FIREARMS<br>& ACCESSORIES</strong><small>PUBLIC LISTING PREVIEW</small></div>
+   <div class="firearms-copy"><span class="pill">SAMPLE LISTING LAYOUT</span><h3>Example private-party listing</h3><p class="muted">A public listing can display seller-provided photos, description, general location, condition, and asking price after moderation and legal review.</p><div class="firearms-meta"><span>Seller identity: hidden from public</span><span>Exact location: not public</span></div><button class="btn" id="firearmInquiryBtn">Sign in or create an account to inquire</button><p class="smalltext muted">This is a design preview only. No firearm is being offered and no inquiry is sent.</p></div>
+  </div>
+  <div class="notice safety-note"><b>Verification is not yet active.</b> Before launch, this category needs legal review, an approved identity/age verification provider, a lawful eligibility workflow, moderation, privacy safeguards, and confirmation that the website and any app distribution channels permit the feature. ID verification alone does not establish legal eligibility.</div>
+ </section>
+ <div class="section-head"><div><h2 id="marketCount">Featured listings</h2><p>Try searching or changing a category.</p></div><span class="muted smalltext" id="savedCount">0 saved</span></div>
+ <div class="grid product-grid" id="productGrid"></div>
+</section>
+<section class="page" id="page-explorer"><div class="section-banner"><div><div class="banner-kicker">GET OUT THERE</div><h1>Outpost Explorer</h1><p>Discover public land, camping areas, campgrounds, and access opportunities.</p></div></div>
+ <div class="section-head"><div><h2>Outpost Explorer</h2><p>Discover public land, camping, campgrounds, and authorized access.</p></div><button class="btn" id="suggestPlaceBtn">＋ Suggest a place</button></div>
+ <div class="toolbar"><input class="field" id="placeSearch" placeholder="Search a place, area, or activity…"><select class="field" id="placeRegion" style="max-width:190px"><option value="all">Louisiana & Mississippi</option><option>Louisiana</option><option>Mississippi</option></select></div>
+ <div class="chips" id="placeFilters"><button class="chip active" data-kind="All">All places</button><button class="chip" data-kind="Public hunting">🏹 Public hunting</button><button class="chip" data-kind="Free camping">⛺ Free camping</button><button class="chip" data-kind="Campground">🏕️ Campgrounds</button><button class="chip" data-kind="Private access">🤝 Private access</button></div>
+ <div class="map-placeholder"><span class="map-label">REGIONAL MAP PREVIEW · NOT LIVE GPS</span><div style="position:absolute;left:20%;top:35%;font-size:25px">📍</div><div style="position:absolute;left:62%;top:52%;font-size:25px">📍</div><div style="position:absolute;left:44%;top:70%;font-size:25px">📍</div><div class="map-note">Interactive map, real boundaries, and verified location pins are part of the next build stage.</div></div>
+ <div class="section-head"><div><h2>Explore locations</h2><p>Sample directory cards. Not confirmed destination recommendations.</p></div><span class="muted smalltext" id="placeCount"></span></div>
+ <div class="grid explorer-grid" id="placeGrid"></div>
+ <div class="notice" style="margin-top:16px"><b>Access matters:</b> Public ownership does not mean every activity is allowed. Confirm boundaries, seasons, permits, camping rules, closures, and access routes with the responsible agency before visiting. Private land requires explicit permission. Community-submitted places must be reviewed before being marked verified.</div>
+</section>
+<section class="page" id="page-community"><div class="section-banner"><div><div class="banner-kicker">YOUR OUTDOOR PEOPLE</div><h1>Community</h1><p>Share what you know, ask questions, and swap stories from the outdoors.</p></div></div>
+ <div class="section-head"><div><h2>Community</h2><p>Talk outdoor life with people who share your interests.</p></div><button class="btn" id="newPostBtn">＋ Create post</button></div>
+ <div class="chips"><span class="pill">HUNTING</span><span class="pill">FISHING</span><span class="pill">CAMPING</span><span class="pill">OFF-ROAD</span><span class="pill">SURVIVAL</span><span class="pill">GENERAL</span></div>
+ <div id="communityFeed"></div>
+</section>
+<section class="page" id="page-meetups"><div class="section-banner"><div><div class="banner-kicker">MAKE A PLAN</div><h1>Meetups</h1><p>Bring the community together for a day outside.</p></div></div>
+ <div class="section-head"><div><h2>Meetups & events</h2><p>Coordinate public gatherings, group trips, and outdoor events.</p></div><button class="btn" id="newMeetupBtn">＋ Create meetup</button></div>
+ <div class="notice">For this prototype, meetup details are saved only in this browser. Do not post private addresses or sensitive hunting locations publicly. Use public meeting points and share exact details privately when appropriate.</div>
+ <div id="meetupList" style="margin-top:14px"></div>
+</section>
+<section class="page" id="page-messages"><div class="section-banner"><div><div class="banner-kicker">STAY CONNECTED</div><h1>Messages</h1><p>Your conversations and connections in one place.</p></div></div>
+ <div class="section-head"><div><h2>Messages</h2><p>Your private conversations will live here.</p></div></div>
+ <div class="card"><div style="font-size:30px">✉️</div><h3>Private messaging is on the roadmap</h3><p class="muted">The production version will support buyer/seller conversations, meetup coordination, message requests, blocking, and reporting. This preview does not send messages to other people.</p></div>
+</section>
+<section class="page" id="page-profile"><div class="section-banner"><div><div class="banner-kicker">YOUR OUTPOST</div><h1>Member Profile</h1><p>Make your outdoor interests and listings part of your story.</p></div></div>
+ <div class="section-head"><div><h2>My Outpost</h2><p>Your outdoor identity and activity.</p></div><button class="btn outline" id="editProfileBtn">Edit profile</button></div>
+ <div class="card"><div class="feed-top"><div class="avatar" id="profileAvatar">O</div><div><h3 id="profileName">Outpost Member</h3><div class="muted smalltext" id="profileRegion">Louisiana / Mississippi · Member preview</div></div></div><p id="profileBio" class="muted">Tell the community a little about your outdoor interests.</p><div class="stats"><div class="stat"><b id="myListings">0</b><small>My listings</small></div><div class="stat"><b id="myPosts">0</b><small>My posts</small></div><div class="stat"><b id="mySaved">0</b><small>Saved items</small></div></div></div>
+ <div class="section-head"><div><h2>Saved listings</h2><p>Items you've favorited in this browser.</p></div></div><div id="savedListings"></div>
+</section>
+</main>
+<footer class="footer"><div class="footer-inner"><div><div class="brand">OUTPOST <span>MARKET</span></div><div class="tagline">THE OUTDOOR COMMUNITY</div><p class="smalltext">Built for the outdoors. Growing from Louisiana and Mississippi.</p></div><div class="smalltext">Prototype preview · Sample content · Not a live marketplace<br>© OUTPOST MARKET concept</div></div></footer>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Create</h2><button class="close" id="modalClose" aria-label="Close">×</button></div><form id="modalForm"></form></div></div>
+<script>
+/* OUTPOST temporary on-page JavaScript diagnostics */
+(function () {
+  function showOutpostError(message) {
+    let box = document.getElementById('outpost-js-error');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'outpost-js-error';
+      box.style.cssText = 'position:fixed;z-index:999999;top:8px;left:8px;right:8px;padding:12px;background:#7f1d1d;color:white;border:2px solid #fecaca;border-radius:8px;font:14px/1.4 system-ui;white-space:pre-wrap;overflow-wrap:anywhere';
+      document.body.appendChild(box);
+    }
+    box.textContent = 'OUTPOST JAVASCRIPT ERROR: ' + message;
+  }
+  function showOutpostDiagnostic() {
+    if (document.getElementById('outpost-diagnostic-loaded')) return;
+    const marker = document.createElement('div');
+    marker.id = 'outpost-diagnostic-loaded';
+    marker.textContent = 'OUTPOST DIAGNOSTIC ACTIVE';
+    marker.style.cssText = 'position:fixed;z-index:2147483647;top:66px;left:8px;right:8px;padding:12px;background:#1d4ed8;color:#fff;border:2px solid #bfdbfe;border-radius:8px;font: bold 14px system-ui;text-align:center;pointer-events:none';
+    (document.body || document.documentElement).appendChild(marker);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', showOutpostDiagnostic, { once: true });
+  } else {
+    showOutpostDiagnostic();
+  }
+  window.addEventListener('error', function (event) {
+    showOutpostError((event.message || 'Unknown error') + (event.filename ? ' (' + event.filename.split('/').pop() + ':' + event.lineno + ')' : ''));
+  });
+  window.addEventListener('unhandledrejection', function (event) {
+    const reason = event.reason;
+    showOutpostError(reason && reason.message ? reason.message : String(reason || 'Unknown promise error'));
+  });
+})();
+const SUPABASE_URL = "https://pyxuozytoutjfslmtvat.supabase.co";
+const SUPABASE_KEY = "sb_publishable_her3rm-aNZokm4FRtYOUBA_NUJwSCCy";
+
+const supabase = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,f){try{return JSON.parse(localStorage.getItem('om_'+k))??f}catch{return f}},set(k,v){localStorage.setItem('om_'+k,JSON.stringify(v))}};
+const seedProducts=[
+{id:1,title:'Two-person backpacking tent',category:'Camping',price:95,region:'Louisiana',condition:'Good',emoji:'⛺',description:'Lightweight weekend tent. Sample listing for prototype testing.'},
+{id:2,title:'Spinning rod and reel combo',category:'Fishing',price:55,region:'Mississippi',condition:'Good',emoji:'🎣',description:'All-around freshwater setup. Sample listing for prototype testing.'},
+{id:3,title:'Trail recovery kit',category:'Off-road',price:80,region:'Louisiana',condition:'Like new',emoji:'🧰',description:'Basic recovery accessories. Sample listing for prototype testing.'},
+{id:4,title:'Outdoor camp stove',category:'Camping',price:35,region:'Mississippi',condition:'Used',emoji:'🔥',description:'Compact camp cooking stove. Sample listing for prototype testing.'},
+{id:5,title:'Waterproof hiking pack',category:'Outdoor gear',price:60,region:'Louisiana',condition:'Good',emoji:'🎒',description:'Day pack for trails and weekend trips. Sample listing for prototype testing.'},
+{id:6,title:'Field binoculars',category:'Hunting',price:70,region:'Mississippi',condition:'Good',emoji:'🔭',description:'General outdoor optics. Sample listing for prototype testing.'}
+];
+const seedPlaces=[
+{id:1,title:'Public wildlife management areas',kind:'Public hunting',region:'Louisiana',emoji:'🏹',desc:'Directory category for state-managed public hunting areas. Check current seasons, maps, permits, closures, and activity-specific rules with LDWF.'},
+{id:2,title:'National forest recreation areas',kind:'Free camping',region:'Mississippi',emoji:'⛺',desc:'Directory category for permitted primitive or dispersed camping areas. Confirm current forest orders, stay limits, fire rules, and access with the managing agency.'},
+{id:3,title:'Developed campgrounds & RV parks',kind:'Campground',region:'Louisiana',emoji:'🏕️',desc:'Directory category for established campgrounds. Compare fees, amenities, reservations, hookups, and operating dates.'},
+{id:4,title:'Landowner access opportunities',kind:'Private access',region:'Mississippi',emoji:'🤝',desc:'A future directory for landowners offering access under clear written permission and agreed terms. Permission is required.'}
+];
+let products=store.get('products',seedProducts),saved=store.get('saved',[]),posts=store.get('posts',[
+{id:101,author:'Bayou Angler',region:'Louisiana',topic:'Fishing',body:'What are some of your favorite ways to spend a quiet morning on the water?',likes:3,when:'Sample community post'},
+{id:102,author:'Piney Woods Camper',region:'Mississippi',topic:'Camping',body:'Putting together a weekend camping kit. What is one piece of gear you never leave home without?',likes:5,when:'Sample community post'}
+]),places=store.get('places',seedPlaces),meetups=store.get('meetups',[]),profile=store.get('profile',{name:'Outpost Member',region:'Louisiana / Mississippi',bio:'Tell the community a little about your outdoor interests.'});
+// Restore the sample marketplace listings if this browser previously saved an empty list.
+if(!Array.isArray(products)||products.length===0){products=seedProducts;store.set('products',products);}
+let marketCat='All',placeKind='All';
+function go(page){var target=document.getElementById('page-'+page);document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});if(target)target.classList.add('active');document.querySelectorAll('#mainNav button').forEach(function(b){b.classList.toggle('active',b.dataset.page===page);});if(page==='profile'&&typeof renderProfile==='function')renderProfile();setTimeout(function(){var active=document.querySelector('.page.active');var monitor=document.getElementById('outpost-live-error');if(monitor)monitor.textContent='NAVIGATION RESULT: requested '+page+' | active '+(active?active.id:'none')+' | target '+(target?'found':'MISSING');},0);try{window.scrollTo(0,0);}catch(e){}}
+$('#mainNav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('#profileBtn').onclick=()=>go('profile');$('#headerLocation').onclick=()=>alert('Regional launch focus: Louisiana and Mississippi.');
+function openModal(title,fields,onSave){$('#modalTitle').textContent=title;$('#modalForm').innerHTML=fields+'<div style="display:flex;gap:8px;margin-top:16px"><button class="btn" type="submit">Save preview</button><button class="btn outline" type="button" id="cancelModal">Cancel</button></div><p class="muted smalltext" style="margin-top:10px">Saved locally in this browser for prototype testing only.</p>';$('#modalBackdrop').classList.add('open');$('#cancelModal').onclick=closeModal;$('#modalForm').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));onSave(data);closeModal()}}
+function closeModal(){$('#modalBackdrop').classList.remove('open');$('#modalForm').onsubmit=null}
+$('#modalClose').onclick=closeModal;$('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+const field=(label,name,type='text',opts='')=>`<div class="formrow"><label>${label}</label>${type==='textarea'?`<textarea class="field" name="${name}" required ${opts}></textarea>`:type==='select'?`<select class="field" name="${name}">${opts}</select>`:`<input class="field" name="${name}" type="${type}" required ${opts}>`}</div>`;
+const productPhotos={Camping:'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=85',Fishing:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85',Hunting:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85','Off-road':'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85','Outdoor gear':'https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85',Survival:'https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=85'};
+const placePhotos={'Public hunting':'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85','Free camping':'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1000&q=85',Campground:'https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1000&q=85','Private access':'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1000&q=85'};
+function renderProducts(){let q=$('#marketSearch').value.toLowerCase(),region=$('#marketRegion').value;let list=products.filter(p=>(marketCat==='All'||p.category===marketCat)&&(region==='all'||p.region===region)&&(`${p.title} ${p.category} ${p.description}`).toLowerCase().includes(q));$('#marketCount').textContent=`${list.length} listing${list.length===1?'':'s'}`;$('#savedCount').textContent=`${saved.length} saved`;$('#productGrid').innerHTML=list.length?list.map(p=>`<article class="card product"><div class="product-art" style="background-image:url('${productPhotos[p.category]||productPhotos['Outdoor gear']}')"><span>${esc(p.category||'Outdoor gear')}</span></div><div class="product-body"><button class="favorite" data-fav="${p.id}" aria-label="Save listing">${saved.includes(p.id)?'♥':'♡'}</button><span class="pill">${esc(p.category)}</span><h3>${esc(p.title)}</h3><div class="price">$${Number(p.price).toFixed(2)}</div><div class="muted smalltext">${esc(p.condition||'Used')} · ${esc(p.region)}</div><p class="muted smalltext">${esc(p.description)}</p><button class="btn small" data-detail="${p.id}">View details</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">No listings match that search. Try another term or category.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#marketFilters').onclick=e=>{let b=e.target.closest('[data-cat]');if(!b)return;marketCat=b.dataset.cat;$$('#marketFilters .chip').forEach(x=>x.classList.toggle('active',x===b));const restricted=marketCat==='Firearms & Accessories';$('#firearmsPreview').hidden=!restricted;$('#productGrid').hidden=restricted;$('#marketCount').parentElement.hidden=restricted;if(!restricted)renderProducts()};
+$('#firearmInquiryBtn').onclick=()=>{openModal('Member access required','<div class="notice"><b>Before you can inquire</b><br>Create an account, verify your age and identity, and complete any legally required eligibility process through an authorized provider. This preview does not perform a background check or collect identity documents.</div><div class="formrow"><label><input type="checkbox" required> I understand that identity verification is not the same as a legal firearm eligibility determination.</label></div><div class="formrow"><label><input type="checkbox" required> I agree to follow all applicable federal, state, and local laws.</label></div>',()=>{alert('Preview only: account registration and verification must be connected before inquiries can be enabled.')})};
+$('#marketSearch').oninput=renderProducts;$('#marketRegion').onchange=renderProducts;
+$('#productGrid').onclick=e=>{let f=e.target.closest('[data-fav]');if(f){let id=Number(f.dataset.fav);saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store.set('saved',saved);renderProducts();renderProfile();return}let d=e.target.closest('[data-detail]');if(d){let p=products.find(x=>x.id===Number(d.dataset.detail));alert(`${p.title}\n$${Number(p.price).toFixed(2)}\n${p.region}\n\n${p.description}\n\nPrototype preview: contact and transaction features are not connected yet.`)}};
+$('#newListingBtn').onclick=()=>openModal('Create a marketplace listing',field('Listing title','title')+field('Category','category','select','<option>Camping</option><option>Fishing</option><option>Hunting</option><option>Off-road</option><option>Outdoor gear</option><option>Survival</option>')+field('Price (USD)','price','number','min="0" step="0.01"')+field('Region','region','select','<option>Louisiana</option><option>Mississippi</option>')+field('Condition','condition','select','<option>New</option><option>Like new</option><option>Good</option><option>Used</option>')+field('Description','description','textarea'),d=>{products.unshift({...d,id:Date.now(),price:Number(d.price),emoji:({Camping:'⛺',Fishing:'🎣',Hunting:'🦌','Off-road':'🛻','Outdoor gear':'🎒',Survival:'🧭'})[d.category]||'🧭'});store.set('products',products);renderProducts()});
+function renderPlaces(){let q=$('#placeSearch').value.toLowerCase(),r=$('#placeRegion').value;let list=places.filter(p=>(placeKind==='All'||p.kind===placeKind)&&(r==='all'||p.region===r)&&(`${p.title} ${p.desc} ${p.kind}`).toLowerCase().includes(q));$('#placeCount').textContent=`${list.length} entries`;$('#placeGrid').innerHTML=list.length?list.map(p=>`<article class="card place-card"><div class="place-photo" style="background-image:url('${placePhotos[p.kind]||placePhotos['Free camping']}')"><span>${esc(p.kind||'Explore')}</span></div><div class="place-content"><span class="pill">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><div class="muted smalltext">${esc(p.region)} · Directory category / sample entry</div><p class="muted smalltext">${esc(p.desc)}</p><button class="btn outline small" data-place-detail="${p.id}">View information</button></div></article>`).join(''):'<div class="empty" style="grid-column:1/-1">No Explorer entries match. Try another filter.</div>'}
+$('#placeFilters').onclick=e=>{let b=e.target.closest('[data-kind]');if(!b)return;placeKind=b.dataset.kind;$$('#placeFilters .chip').forEach(x=>x.classList.toggle('active',x===b));renderPlaces()};
+$('#placeSearch').oninput=renderPlaces;$('#placeRegion').onchange=renderPlaces;
+$('#placeGrid').onclick=e=>{let b=e.target.closest('[data-place-detail]');if(!b)return;let p=places.find(x=>x.id===Number(b.dataset.placeDetail));alert(`${p.title}\n${p.region}\n\n${p.desc}\n\nAlways verify access and current rules with the responsible land manager before visiting.`)};
+$('#suggestPlaceBtn').onclick=()=>openModal('Suggest an Explorer place',field('Place or general area name','title')+field('Type','kind','select','<option>Public hunting</option><option>Free camping</option><option>Campground</option><option>Private access</option>')+field('Region','region','select','<option>Louisiana</option><option>Mississippi</option>')+field('Official source or access notes','desc','textarea'),d=>{places.unshift({...d,id:Date.now(),emoji:({'Public hunting':'🏹','Free camping':'⛺',Campground:'🏕️','Private access':'🤝'})[d.kind]||'🌲'});store.set('places',places);renderPlaces();alert('Suggestion saved locally as unverified. A real platform would send it to moderation and source verification.')});
+function renderFeed(target,limit){let list=limit?posts.slice(0,limit):posts;$(target).innerHTML=list.map(p=>`<article class="card feed-card"><div class="feed-top"><div class="avatar">${esc((p.author||'M')[0].toUpperCase())}</div><div><h3>${esc(p.author)}</h3><div class="muted smalltext">${esc(p.region)} · ${esc(p.topic)} · ${esc(p.when||'Just now')}</div></div></div><p>${esc(p.body)}</p><div class="feed-actions"><button data-like="${p.id}">♥ Like (${p.likes||0})</button><button data-comment="${p.id}">↩ Comment</button><span class="muted smalltext">Community post</span></div></article>`).join('')||'<div class="empty">No posts yet. Start the first conversation.</div>'}
+function refreshFeeds(){renderFeed('#communityFeed');renderFeed('#homeFeed',2);$('#myPosts').textContent=posts.filter(p=>p.mine).length}
+$('#newPostBtn').onclick=()=>openModal('Create a community post',field('Topic','topic','select','<option>Hunting</option><option>Fishing</option><option>Camping</option><option>Off-road</option><option>Survival</option><option>General</option>')+field('Your post','body','textarea'),d=>{posts.unshift({id:Date.now(),author:profile.name,region:profile.region,topic:d.topic,body:d.body,likes:0,when:'Just now',mine:true});store.set('posts',posts);refreshFeeds()});
+$('#communityFeed').onclick=e=>{let l=e.target.closest('[data-like]');if(l){let p=posts.find(x=>x.id===Number(l.dataset.like));p.likes=(p.likes||0)+1;store.set('posts',posts);refreshFeeds()}let c=e.target.closest('[data-comment]');if(c)alert('Commenting will be connected when real accounts and messaging are implemented.')};
+function renderMeetups(){$('#meetupList').innerHTML=meetups.length?meetups.map(m=>`<div class="card" style="margin-bottom:12px"><span class="pill">COMMUNITY MEETUP</span><h3>${esc(m.title)}</h3><p class="muted smalltext">${esc(m.date)} · ${esc(m.region)} · ${esc(m.place)}</p><p>${esc(m.details)}</p></div>`).join(''):'<div class="empty">No meetups created yet. Create a public meetup to test the workflow.</div>'}
+$('#newMeetupBtn').onclick=()=>openModal('Create a meetup',field('Meetup name','title')+field('Date','date','date')+field('Region','region','select','<option>Louisiana</option><option>Mississippi</option>')+field('Public meeting location or general area','place')+field('Details','details','textarea'),d=>{meetups.unshift(d);store.set('meetups',meetups);renderMeetups()});
+$('#editProfileBtn').onclick=()=>openModal('Edit your profile',field('Display name','name','text',`value="${esc(profile.name)}"`) +field('General region','region','text',`value="${esc(profile.region)}"`) +field('Outdoor bio','bio','textarea'),d=>{profile=d;store.set('profile',profile);renderProfile()});
+function renderProfile(){$('#profileName').textContent=profile.name;$('#profileRegion').textContent=profile.region+' · Member preview';$('#profileBio').textContent=profile.bio;$('#profileAvatar').textContent=(profile.name||'O')[0].toUpperCase();$('#myListings').textContent=products.filter(p=>p.mine).length;$('#mySaved').textContent=saved.length;let list=products.filter(p=>saved.includes(p.id));$('#savedListings').innerHTML=list.length?list.map(p=>`<div class="card" style="margin-bottom:8px"><b>${esc(p.title)}</b><div class="muted smalltext">$${Number(p.price).toFixed(2)} · ${esc(p.region)}</div></div>`).join(''):'<div class="empty">Your saved listings will appear here.</div>'}
+function init(){renderProducts();renderPlaces();refreshFeeds();renderMeetups();renderProfile()}
+init();
+ // OUTPOST MARKET ACCOUNT SYSTEM
+let authMode = 'signup';
+
+const authBtn = document.createElement('button');
+authBtn.id = 'authBtn';
+authBtn.textContent = 'Join Outpost';
+$('#profileBtn').parentElement.insertBefore(authBtn, $('#profileBtn'));
+
+function showAuth() {
+  $('#modalTitle').textContent =
+    authMode === 'signup' ? 'Join OUTPOST MARKET' : 'Welcome Back';
+
+  $('#modalForm').innerHTML = `
+    ${authMode === 'signup' ? `
+      <div class="formrow">
+        <label>Display Name</label>
+        <input class="field" name="display_name" required>
+      </div>
+      <div class="formrow">
+        <label>Username</label>
+        <input class="field" name="username" required>
+      </div>
+    ` : ''}
+    <div class="formrow">
+      <label>Email</label>
+      <input class="field" name="email" type="email" required>
+    </div>
+    <div class="formrow">
+      <label>Password</label>
+      <input class="field" name="password" type="password" required minlength="6">
+    </div>
+    <button class="btn" type="submit">
+      ${authMode === 'signup' ? 'Create Account' : 'Sign In'}
+    </button>
+    <button class="btn outline" type="button" id="switchAuth">
+      ${authMode === 'signup' ? 'Already a member? Sign in' : 'Need an account? Join'}
+    </button>
+    <p id="authMessage" class="muted smalltext"></p>
+  `;
+
+  $('#modalBackdrop').classList.add('open');
+
+  $('#switchAuth').onclick = () => {
+    authMode = authMode === 'signup' ? 'login' : 'signup';
+    showAuth();
+  };
+
+  $('#modalForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    const message = $('#authMessage');
+    message.textContent = 'Please wait...';
+
+    let result;
+
+    if (authMode === 'signup') {
+      result = await supabase.auth.signUp({
+        email: data.email,
+        password: data.password,
+        options: {
+          data: {
+            username: data.username,
+            display_name: data.display_name
+          }
+        }
+      });
+    } else {
+      result = await supabase.auth.signInWithPassword({
+        email: data.email,
+        password: data.password
+      });
+    }
+
+    if (result.error) {
+      message.textContent = result.error.message;
+      return;
+    }
+
+    if (authMode === 'signup' && !result.data.session) {
+      message.textContent = 'Account created! Check your email to confirm your account.';
+      return;
+    }
+
+    closeModal();
+    updateAuthButton(result.data.user);
+    alert('You are signed in to OUTPOST MARKET!');
+  };
+}
+
+function updateAuthButton(user) {
+  authBtn.textContent = user ? 'Sign Out' : 'Join Outpost';
+}
+
+authBtn.onclick = async () => {
+  if (!supabase) {
+    alert('Account services are not loading. Please try again later.');
+    return;
+  }
+
+  try {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error) throw error;
+
+    if (data.user) {
+      await supabase.auth.signOut();
+      updateAuthButton(null);
+      alert('You have signed out.');
+    } else {
+      authMode = 'signup';
+      showAuth();
+    }
+  } catch (error) {
+    alert('Account error: ' + error.message);
+  }
+};
+
+if (supabase) {
+  supabase.auth.getSession().then(({ data }) => {
+    updateAuthButton(data.session?.user || null);
+  }).catch(error => {
+    console.error('Session check failed:', error);
+  });
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    updateAuthButton(session?.user || null);
+  });
+}
+
+
+</script>
+
+
+<script>
+/* Marketplace recovery fallback: activates only if the main app left the listing grid empty. */
+(function(){
+  function start(){
+    var grid=document.getElementById('productGrid');
+    var filters=document.getElementById('marketFilters');
+    if(!grid||!filters||grid.children.length) return;
+    var items=[
+      {title:'Two-person backpacking tent',category:'Camping',price:95,region:'Louisiana',condition:'Good',emoji:'⛺',description:'Lightweight weekend tent. Sample listing for prototype testing.'},
+      {title:'Spinning rod and reel combo',category:'Fishing',price:55,region:'Mississippi',condition:'Good',emoji:'🎣',description:'All-around freshwater setup. Sample listing for prototype testing.'},
+      {title:'Trail recovery kit',category:'Off-road',price:80,region:'Louisiana',condition:'Like new',emoji:'🧰',description:'Basic recovery accessories. Sample listing for prototype testing.'},
+      {title:'Outdoor camp stove',category:'Camping',price:35,region:'Mississippi',condition:'Used',emoji:'🔥',description:'Compact camp cooking stove. Sample listing for prototype testing.'},
+      {title:'Waterproof hiking pack',category:'Outdoor gear',price:60,region:'Louisiana',condition:'Good',emoji:'🎒',description:'Day pack for trails and weekend trips.'},
+      {title:'Field binoculars',category:'Hunting',price:70,region:'Mississippi',condition:'Good',emoji:'🔭',description:'General outdoor optics. Sample listing for prototype testing.'}
+    ];
+    var category='All';
+    var search=document.getElementById('marketSearch');
+    var region=document.getElementById('marketRegion');
+    var count=document.getElementById('marketCount');
+    var preview=document.getElementById('firearmsPreview');
+    var esc=function(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    function render(){
+      var q=(search?search.value:'').toLowerCase();
+      var r=region?region.value:'all';
+      var restricted=category==='Firearms & Accessories';
+      if(preview)preview.hidden=!restricted;
+      grid.hidden=restricted;
+      var head=count?count.parentElement:null;
+      if(head)head.hidden=restricted;
+      if(restricted)return;
+      var shown=items.filter(function(p){return(category==='All'||p.category===category)&&(r==='all'||p.region===r)&&(p.title+' '+p.category+' '+p.description).toLowerCase().indexOf(q)>=0});
+      if(count)count.textContent=shown.length+' listing'+(shown.length===1?'':'s');
+      grid.innerHTML=shown.map(function(p){return '<article class="card product"><div class="product-art"><span>'+esc(p.emoji)+' '+esc(p.category)+'</span></div><div class="product-body"><span class="pill">'+esc(p.category)+'</span><h3>'+esc(p.title)+'</h3><div class="price">}).join('')||'<div class="empty" style="grid-column:1/-1">No listings match that search. Try another term or category.</div>';
+    }
+    grid.addEventListener('click',function(e){
+      var b=e.target.closest('[data-fallback-detail]');
+      if(!b)return;
+      var p=items[Number(b.getAttribute('data-fallback-detail'))];
+      if(!p)return;
+      window.alert(p.title+'\\n
+      var b=e.target.closest('[data-cat]');
+      if(!b)return;
+      category=b.dataset.cat;
+      filters.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});
+      render();
+    });
+    if(search)search.addEventListener('input',render);
+    if(region)region.addEventListener('change',render);
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+/* Independent navigation fallback — works even if the main app script fails. */
+(function(){
+  function navigate(page){
+    var target=document.getElementById('page-'+page);
+    if(!target)return;
+    document.querySelectorAll('.page').forEach(function(section){section.classList.remove('active');});
+    target.classList.add('active');
+    document.querySelectorAll('#mainNav [data-page]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-page')===page);
+    });
+    try{window.scrollTo(0,0);}catch(e){}
+    var monitor=document.getElementById('outpost-live-error');
+    if(monitor)monitor.textContent='NAVIGATION FALLBACK: '+page+' | ACTIVE PAGE: '+target.id;
+  }
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('[data-page], [data-go]');
+    if(!button)return;
+    var page=button.getAttribute('data-page')||button.getAttribute('data-go');
+    if(page)navigate(page);
+  },true);
+})();
+</script>
+</body></html>
++p.price.toFixed(2)+'</div><div class="muted smalltext">'+esc(p.condition)+' · '+esc(p.region)+'</div><p class="muted smalltext">'+esc(p.description)+'</p><button class="btn small" type="button" data-fallback-detail="'+items.indexOf(p)+'">View details</button></div></article>'}).join('')||'<div class="empty" style="grid-column:1/-1">No listings match that search. Try another term or category.</div>';
+    }
+    filters.addEventListener('click',function(e){
+      var b=e.target.closest('[data-cat]');
+      if(!b)return;
+      category=b.dataset.cat;
+      filters.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});
+      render();
+    });
+    if(search)search.addEventListener('input',render);
+    if(region)region.addEventListener('change',render);
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+/* Independent navigation fallback — works even if the main app script fails. */
+(function(){
+  function navigate(page){
+    var target=document.getElementById('page-'+page);
+    if(!target)return;
+    document.querySelectorAll('.page').forEach(function(section){section.classList.remove('active');});
+    target.classList.add('active');
+    document.querySelectorAll('#mainNav [data-page]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-page')===page);
+    });
+    try{window.scrollTo(0,0);}catch(e){}
+    var monitor=document.getElementById('outpost-live-error');
+    if(monitor)monitor.textContent='NAVIGATION FALLBACK: '+page+' | ACTIVE PAGE: '+target.id;
+  }
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('[data-page], [data-go]');
+    if(!button)return;
+    var page=button.getAttribute('data-page')||button.getAttribute('data-go');
+    if(page)navigate(page);
+  },true);
+})();
+</script>
+</body></html>
++p.price.toFixed(2)+'\\n'+p.condition+' · '+p.region+'\\n\\n'+p.description+'\\n\\nSample listing preview only. Contact and checkout are not connected yet.');
+    });
+    filters.addEventListener('click',function(e){
+      var b=e.target.closest('[data-cat]');
+      if(!b)return;
+      category=b.dataset.cat;
+      filters.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});
+      render();
+    });
+    if(search)search.addEventListener('input',render);
+    if(region)region.addEventListener('change',render);
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+/* Independent navigation fallback — works even if the main app script fails. */
+(function(){
+  function navigate(page){
+    var target=document.getElementById('page-'+page);
+    if(!target)return;
+    document.querySelectorAll('.page').forEach(function(section){section.classList.remove('active');});
+    target.classList.add('active');
+    document.querySelectorAll('#mainNav [data-page]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-page')===page);
+    });
+    try{window.scrollTo(0,0);}catch(e){}
+    var monitor=document.getElementById('outpost-live-error');
+    if(monitor)monitor.textContent='NAVIGATION FALLBACK: '+page+' | ACTIVE PAGE: '+target.id;
+  }
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('[data-page], [data-go]');
+    if(!button)return;
+    var page=button.getAttribute('data-page')||button.getAttribute('data-go');
+    if(page)navigate(page);
+  },true);
+})();
+</script>
+</body></html>
++p.price.toFixed(2)+'</div><div class="muted smalltext">'+esc(p.condition)+' · '+esc(p.region)+'</div><p class="muted smalltext">'+esc(p.description)+'</p><button class="btn small" type="button" data-fallback-detail="'+items.indexOf(p)+'">View details</button></div></article>'}).join('')||'<div class="empty" style="grid-column:1/-1">No listings match that search. Try another term or category.</div>';
+    }
+    filters.addEventListener('click',function(e){
+      var b=e.target.closest('[data-cat]');
+      if(!b)return;
+      category=b.dataset.cat;
+      filters.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('active',x===b)});
+      render();
+    });
+    if(search)search.addEventListener('input',render);
+    if(region)region.addEventListener('change',render);
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+/* Independent navigation fallback — works even if the main app script fails. */
+(function(){
+  function navigate(page){
+    var target=document.getElementById('page-'+page);
+    if(!target)return;
+    document.querySelectorAll('.page').forEach(function(section){section.classList.remove('active');});
+    target.classList.add('active');
+    document.querySelectorAll('#mainNav [data-page]').forEach(function(button){
+      button.classList.toggle('active',button.getAttribute('data-page')===page);
+    });
+    try{window.scrollTo(0,0);}catch(e){}
+    var monitor=document.getElementById('outpost-live-error');
+    if(monitor)monitor.textContent='NAVIGATION FALLBACK: '+page+' | ACTIVE PAGE: '+target.id;
+  }
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('[data-page], [data-go]');
+    if(!button)return;
+    var page=button.getAttribute('data-page')||button.getAttribute('data-go');
+    if(page)navigate(page);
+  },true);
+})();
+</script>
+</body></html>
+
+
+<!-- preview build trigger -->
